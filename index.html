@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4efe7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="찬찬히">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-718a14bb.png">
+<link rel="apple-touch-icon" href="icon-718a14bb.png">
+<title>찬찬히</title>
+<style>
+@font-face{font-family:Maru;src:url(fonts/maruburi-regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Maru;src:url(fonts/maruburi-bold.woff) format('woff');font-weight:700;font-display:swap}
+:root{
+  --paper:#f4efe7;--paper2:#ebe4d8;--ink:#2a221b;--ink2:#5f5245;--ink3:#968775;--rule:#ddd3c5;
+  --acc:#b0612c;--ok:#5d7a4f;--wait:#a7802c;--bad:#b04e36;
+  --serif:Maru,"Nanum Myeongjo",serif;--sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --line:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 7, 80 15, 120 10 S 180 8, 197 11' fill='none' stroke='%23b0612c' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M8 16 C 60 12, 130 17, 190 13' fill='none' stroke='%23b0612c' stroke-width='2.4' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{color:var(--ink);font:400 17px/1.75 var(--serif);word-break:keep-all;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  padding:calc(env(safe-area-inset-top) + 18px) 0 calc(env(safe-area-inset-bottom) + 96px)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;z-index:50;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{padding:0 24px}
+u,.hand{text-decoration:none;background:var(--line) no-repeat 0 98%/100% .42em;padding-bottom:.08em}
+
+/* 머리 */
+.top{padding:0 24px;font:500 13px/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3)}
+.title{padding:10px 24px 0;font:700 32px/1.3 var(--serif);letter-spacing:-.02em}
+.lede{padding:8px 24px 0;font:400 14px/1.6 var(--sans);color:var(--ink3)}
+.lede .warn{color:var(--wait)}
+
+/* 구역 */
+section{margin-top:40px}
+.k{font:600 13px/1.4 var(--sans);letter-spacing:.12em;color:var(--ink3);padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.meta{font:400 14px/1.6 var(--sans);color:var(--ink3)}
+.dim{color:var(--ink2)}
+
+/* 다음 업로드 */
+.hero{margin-top:28px}
+.hero .when{font:700 40px/1.2 var(--serif);letter-spacing:-.02em;margin:6px 0 18px}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--paper2);display:block;box-shadow:0 18px 40px -24px rgba(60,40,20,.45)}
+.hero .what{margin-top:16px;font:700 21px/1.5 var(--serif)}
+
+/* 줄 목록 */
+.row{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row .t{font:400 19px/1.5 var(--serif);color:var(--ink2);width:56px;flex:none;font-variant-numeric:tabular-nums}
+.row .body{flex:1;min-width:0}
+.row .ttl{font:700 17px/1.55 var(--serif);margin-top:2px}
+.tap{cursor:pointer}
+.thumb{width:76px;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:var(--paper2);flex:none}
+.st{font:500 13.5px/1.5 var(--sans);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--ok)}.st.wait{color:var(--wait)}.st.bad{color:var(--bad)}.st.empty{color:var(--ink3)}.st.empty::before{background:none;border:1.2px solid currentColor}
+.st + .st{margin-left:12px}
+
+.nums{display:flex;gap:28px;padding-top:18px}
+.nums b{display:block;font:700 34px/1.2 var(--serif)}
+.links{display:flex;gap:22px;margin-top:44px;font:500 14px/1 var(--sans);color:var(--ink3)}
+.links a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:4px}
+
+.code{width:100%;height:120px;margin-top:14px;font:400 12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink2);background:var(--paper2);border:1px solid var(--rule);border-radius:6px;padding:10px;resize:none;word-break:break-all}
+.note{margin-top:20px;font:400 15px/1.75 var(--sans);color:var(--ink2);padding:16px 18px;background:var(--paper2);border-radius:6px}
+/* 창 나누기 */
+.seg{display:flex;gap:26px;margin-top:30px;border-bottom:1px solid var(--rule)}
+.seg button{border:0;border-radius:0;padding:4px 0 14px;font:400 18px/1 var(--serif);color:var(--ink3)}
+.seg button span{font:500 13px/1 var(--sans);margin-left:4px;color:var(--ink3)}
+.seg button.on{color:var(--ink);font-weight:700;background:var(--line) no-repeat 0 78%/100% .45em}
+/* 글 자세히 */
+.back{display:inline-block;padding:0 24px 6px;font:500 15px/1 var(--sans);color:var(--ink2);text-decoration:none}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 8px;margin-top:24px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{width:82%;flex:none;aspect-ratio:4/5;object-fit:cover;border-radius:4px;scroll-snap-align:center;background:var(--paper2);box-shadow:0 14px 30px -22px rgba(60,40,20,.5)}
+.head-row{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.head-row .k{border:0;padding:0}
+.txt{font:400 16.5px/1.85 var(--serif);white-space:pre-wrap;padding-top:18px;color:var(--ink)}
+.txt.fold{max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.more{font:500 14px/1 var(--sans);color:var(--ink2);margin-top:10px;display:inline-block;text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:4px}
+button{font:500 15px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--ink);border-radius:999px;padding:11px 18px;cursor:pointer}
+button.solid{background:var(--ink);color:var(--paper)}
+button.text{border:0;padding:6px 0;color:var(--acc);font-weight:600}
+button:disabled{opacity:.45}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.song{padding:16px 0;border-bottom:1px solid var(--rule)}.song:last-child{border:0}
+.song b{font:700 17px/1.5 var(--serif)}.song .by{color:var(--ink2)}
+.song .why{font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:4px}
+.check{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--rule);font:400 16.5px/1.4 var(--serif);cursor:pointer}
+.check:last-of-type{border:0}
+.check input{appearance:none;width:22px;height:22px;border:1.3px solid var(--ink2);border-radius:50%;flex:none;display:grid;place-content:center}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:6px;height:10px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+video{width:100%;border-radius:4px;margin-top:16px;background:#000}
+
+/* 문서 */
+.md{padding-top:6px}
+.md h2{font:700 20px/1.45 var(--serif);margin:30px 0 10px}.md h3{font:700 17px/1.5 var(--serif);margin:24px 0 8px}
+.md > :first-child{margin-top:12px}
+.md p{margin:10px 0;font-size:16.5px;line-height:1.85}
+.md ul,.md ol{padding-left:20px;margin:10px 0}.md li{margin:8px 0;font-size:16.5px;line-height:1.8}
+.md li::marker{color:var(--ink3)}
+.md blockquote{font:400 14px/1.7 var(--sans);color:var(--ink3);border-left:2px solid var(--rule);padding-left:14px;margin:14px 0}
+.md code{font:400 .86em/1 var(--sans);background:var(--paper2);border-radius:4px;padding:2px 6px}
+.md a{color:var(--acc);text-underline-offset:3px}
+.md b{font-weight:700}
+.tbl{overflow-x:auto;margin:14px -24px;padding:0 24px;scrollbar-width:none}
+.md table{border-collapse:collapse;font:400 14px/1.55 var(--sans);min-width:100%}
+.md th,.md td{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+.md th,.md td{white-space:nowrap}.md th{color:var(--ink3);font-weight:600}
+.log{font:400 14px/1.7 var(--sans);color:var(--ink2)}
+.log div{padding:10px 0;border-bottom:1px solid var(--rule)}.log div:last-child{border:0}
+.log .tm{display:block;font-size:12.5px;color:var(--ink3);letter-spacing:.03em}
+.log .b{color:var(--bad)}.log .g{color:var(--ok)}
+.alert{margin-top:28px;padding:16px 18px;border:1px solid var(--bad);border-radius:6px;color:var(--bad);font:400 14.5px/1.7 var(--sans)}
+
+/* 아래 메뉴 */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;background:rgba(244,239,231,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--rule);padding:12px 8px calc(env(safe-area-inset-bottom) + 12px)}
+nav button{border:0;border-radius:0;padding:8px 6px;font:400 16px/1 var(--serif);color:var(--ink3)}
+nav button.on{color:var(--ink);font-weight:700;background:var(--line) no-repeat 50% 100%/86% .5em}
+
+/* 잠금 */
+#lock{max-width:340px;margin:16vh auto 0;padding:0 28px;text-align:center}
+#lock img{width:104px;height:104px;border-radius:50%;box-shadow:0 14px 30px -18px rgba(60,40,20,.6)}
+#lock .name{font:700 30px/1.3 var(--serif);margin-top:22px}
+#lock .meta{margin-top:6px}
+#lock input{width:100%;font:400 19px/1.4 var(--serif);padding:14px 4px;border:0;border-bottom:1.3px solid var(--ink2);background:none;color:var(--ink);margin:42px 0 26px;text-align:center;outline:none;border-radius:0}
+#lock button{width:100%}
+.err{color:var(--bad);font:400 14px/1.4 var(--sans);min-height:20px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font:500 14px/1 var(--sans);opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="lock">
+  <img src="icon-718a14bb.png" alt="">
+  <div class="name">찬찬히</div>
+  <div class="meta">나만 보는 편집실</div>
+  <input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password">
+  <button id="go" class="solid">열기</button>
+  <div class="err" id="err"></div>
+</div>
+<div id="app" hidden></div>
+<nav id="nav" hidden></nav>
+<div class="toast" id="toast"></div>
+<script>
+const SALT = 'D7uicuZH52x39ULv/RB73g==', ITER = 250000, VAPID = 'BBUt-nv27eyuMeBE0luRuy7i09jU53xffVl6v1ffCyuz01ggUp5D9Ayk1QGeolxX6wIlAe-U9SRaQJoaRuaxyYs';
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const ub64 = (u) => btoa(String.fromCharCode(...u));
+let KEY = null, D = null, tab = 'today', view = null, postsWin = 'up';
+const urls = {};
+
+async function deriveKey(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: b64(SALT), iterations: ITER, hash: 'SHA-256' }, base, 512));
+  return bits.slice(0, 32);
+}
+const importKey = (raw) => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+async function dec(buf) { const u = new Uint8Array(buf); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, KEY, u.slice(12)); }
+async function getBin(name, bust) { const r = await fetch('d/' + name + (bust ? '?t=' + Date.now() : ''), { cache: bust ? 'no-store' : 'default' }); if (!r.ok) throw new Error('파일 없음 ' + name); return dec(await r.arrayBuffer()); }
+async function media(name, type) {
+  if (urls[name]) return urls[name];
+  urls[name] = URL.createObjectURL(new Blob([await getBin(name)], { type }));
+  return urls[name];
+}
+async function unlock(raw) { KEY = await importKey(raw); D = JSON.parse(new TextDecoder().decode(await getBin('data.bin', true))); }
+async function start() {
+  const saved = localStorage.getItem('k');
+  if (saved) { try { await unlock(b64(saved)); return show(); } catch { localStorage.removeItem('k'); } }
+  const go = async () => {
+    const btn = document.getElementById('go'); btn.disabled = true; document.getElementById('err').textContent = '';
+    try { const raw = await deriveKey(document.getElementById('pw').value); await unlock(raw); localStorage.setItem('k', ub64(raw)); show(); }
+    catch { document.getElementById('err').textContent = '비밀번호가 맞지 않아요'; }
+    btn.disabled = false;
+  };
+  document.getElementById('go').onclick = go;
+  document.getElementById('pw').onkeydown = (e) => { if (e.key === 'Enter') go(); };
+}
+async function refresh(quiet) { try { D = JSON.parse(new TextDecoder().decode(await getBin('data.bin', true))); render(); if (!quiet) toast('새로 고쳤어요'); } catch { if (!quiet) toast('불러오지 못했어요'); } }
+
+function show() {
+  document.getElementById('lock').hidden = true; document.getElementById('app').hidden = false; document.getElementById('nav').hidden = false;
+  const tabs = [['today', '오늘'], ['plan', '계획'], ['posts', '글'], ['work', '제작'], ['stats', '지표']];
+  const nav = document.getElementById('nav');
+  nav.innerHTML = tabs.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join('');
+  nav.onclick = (e) => { const k = e.target.dataset.k; if (k) { tab = k; view = null; render(); scrollTo(0, 0); } };
+  openFromHash(location.hash);
+  render();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(true); });
+  window.addEventListener('hashchange', () => { openFromHash(location.hash); render(); scrollTo(0, 0); });
+  navigator.serviceWorker?.addEventListener('message', (e) => { if (e.data?.open) { refresh(true).then(() => { openFromHash(new URL(e.data.open).hash); render(); scrollTo(0, 0); }); } });
+}
+// 알림을 누르면 그 글로 (#post=<id>)
+function openFromHash(h) { const m = String(h || '').match(/^#post=(.+)$/); if (m) { view = decodeURIComponent(m[1]); history.replaceState(null, '', location.pathname); } }
+
+// ── 알림 켜기 ──
+async function enablePush() {
+  const box = document.getElementById('pushbox');
+  box.innerHTML = '<div class="note">알림 허용을 묻는 창이 뜨면 허용을 눌러 주세요…</div>'; box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    box.innerHTML = '<div class="note">이 화면에서는 알림을 켤 수 없어요. 홈 화면에 추가한 찬찬히 아이콘으로 열어서 다시 눌러 주세요. 아이폰은 iOS 16.4 이상이 필요해요.</div>'; return;
+  }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { box.innerHTML = '<div class="note">알림이 허용되지 않았어요. 폰 설정 → 알림 → 찬찬히에서 허용한 뒤 다시 눌러 주세요.</div>'; return; }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const key = Uint8Array.from(atob(VAPID.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - VAPID.length % 4) % 4)), (c) => c.charCodeAt(0));
+    const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }));
+    const code = btoa(JSON.stringify(sub));
+    window._pushCode = code;
+    box.innerHTML = `<div class="note">알림이 허용됐어요. 마지막으로 아래 <b>연결 코드</b>를 복사해서 Claude에게 보내 주세요. 노트북에 등록하면 시험 알림이 와요.</div><div class="btns"><button class="solid" onclick="copy(window._pushCode)">연결 코드 복사</button></div><textarea readonly class="code" onclick="this.select()">${esc(code)}</textarea>`;
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) { box.innerHTML = `<div class="note">알림 연결에 실패했어요: ${esc(e.message)}</div>`; }
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ── 도우미 ──
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KST = 9 * 3600e3;
+const at = (p) => Date.parse(`${p.date}T${p.time}:00+09:00`);
+const kday = (ms) => new Date(ms + KST).toISOString().slice(0, 10);
+const wd = (d) => '일월화수목금토'[new Date(d + 'T00:00:00Z').getUTCDay()];
+const md2 = (d) => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일 ${wd(d)}요일`;
+const sd = (d) => `${+d.slice(5, 7)}.${+d.slice(8, 10)} ${wd(d)}`;
+function ago(iso) { const m = Math.round((Date.now() - Date.parse(iso)) / 60e3); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 전` : `${Math.floor(m / 1440)}일 전`; }
+function left(ms) { const m = Math.max(0, Math.round((ms - Date.now()) / 60e3)); return m < 60 ? `${m}분 뒤` : m < 1440 ? `${Math.floor(m / 60)}시간 ${m % 60}분 뒤` : `${Math.floor(m / 1440)}일 뒤`; }
+function status(p) {
+  if (p.permalink) return ['ok', '올라감'];
+  if (p.empty) return ['empty', '빈 칸'];
+  if (p.error) return ['bad', '멈춤'];
+  if (at(p) < Date.now()) return ['bad', '시간 지남'];
+  return ['wait', '준비됨'];
+}
+const st = (p) => { const [c, t] = status(p); return `<span class="st ${c}">${t}</span>`; };
+const short = (s) => String(s || '').replace(/^찬찬히\s*/, '');
+const checks = (id) => JSON.parse(localStorage.getItem('c:' + id) || '{}');
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1600); }
+async function copy(t) { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } toast('복사했어요'); }
+
+function md(src) {
+  const lines = String(src || '').replace(/\r/g, '').split('\n'); let out = '', i = 0;
+  const inl = (s) => esc(s).replace(/✅\s*/g, '<span class="st ok" style="margin:0 2px 0 0">완료</span> ').replace(/⬜\s*/g, '<span class="st empty" style="margin:0 2px 0 0">할 일</span> ').replace(/⏳\s*/g, '<span class="st wait" style="margin:0 2px 0 0">준비</span> ').replace(/[⭐🔑🎬🎵📌]\uFE0F?\s*/g, '').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/~~(.+?)~~/g, '<s>$1</s>');
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^\s*$/.test(l)) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { const n = Math.min(3, Math.max(2, m[1].length)); out += `<h${n}>${inl(m[2].replace(/^▶\s*/, ''))}</h${n}>`; i++; continue; }
+    if (/^\|/.test(l)) {
+      const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const body = rows.filter((r, k) => !(k === 1 && /^[\s|:-]+$/.test(r)));
+      out += `<div class="tbl"><table><tr>${cells(body[0]).map((c) => `<th>${inl(c)}</th>`).join('')}</tr>${body.slice(1).map((r) => `<tr>${cells(r).map((c) => `<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</table></div>`; continue;
+    }
+    if (/^>/.test(l)) { const b = []; while (i < lines.length && /^>/.test(lines[i])) b.push(lines[i++].replace(/^>\s?/, '')); out += `<blockquote>${b.map(inl).join('<br>')}</blockquote>`; continue; }
+    if (/^\s*([-*]|\d+\.)\s/.test(l)) {
+      const ord = /^\s*\d+\./.test(l); const items = [];
+      while (i < lines.length && /^\s*([-*]|\d+\.)\s/.test(lines[i])) { items.push(lines[i].replace(/^\s*([-*]|\d+\.)\s/, '')); i++; while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*([-*]|\d+\.)\s/.test(lines[i])) items[items.length - 1] += ' ' + lines[i++].trim(); }
+      out += `<${ord ? 'ol' : 'ul'}>${items.map((t) => `<li>${inl(t)}</li>`).join('')}</${ord ? 'ol' : 'ul'}>`; continue;
+    }
+    const p = []; while (i < lines.length && lines[i].trim() && !/^(#|\||>|\s*([-*]|\d+\.)\s)/.test(lines[i])) p.push(lines[i++]);
+    out += `<p>${p.map(inl).join('<br>')}</p>`;
+  }
+  return `<div class="md">${out}</div>`;
+}
+
+// ── 화면 ──
+function head(title, sub) {
+  const h = (Date.now() - Date.parse(D.generatedAt)) / 3600e3;
+  const stamp = `노트북에서 ${ago(D.generatedAt)} 갱신${h > 3 ? ' · <span class="warn">노트북이 꺼져 있었을 수 있어요</span>' : ''}`;
+  return `<div class="top">찬찬히 · ${md2(kday(Date.now()))}</div><div class="title">${title}</div><div class="lede">${sub || stamp}</div>`;
+}
+function postRow(p) {
+  return `<div class="row tap" data-id="${esc(p.id)}"><img class="thumb" ${p.thumb ? `data-m="${p.thumb}"` : ''} alt="">
+    <div class="body"><div class="meta">${sd(p.date)} ${p.time} · ${esc(short(p.series))} ${esc(p.episode || '')}</div>
+    <div class="ttl">${esc(p.title)}</div>${st(p)}${p.reel ? '<span class="st empty">릴스 영상</span>' : ''}</div></div>`;
+}
+const V = {
+  today() {
+    const now = Date.now(), today = kday(now), tmr = kday(now + 864e5);
+    const next = D.plan.filter((p) => !p.permalink && !p.empty && at(p) > now).sort((a, b) => at(a) - at(b))[0];
+    const day = (d) => D.plan.filter((p) => p.date === d).sort((a, b) => a.time.localeCompare(b.time));
+    const slots = (d) => day(d).map((p) => p.empty
+      ? `<div class="row"><div class="t">${p.time}</div><div class="body"><div class="meta">${esc(short(p.series))}</div><div class="ttl dim" style="font-weight:400">아직 빈 칸</div>${st(p)}</div></div>`
+      : `<div class="row tap" data-id="${esc(p.id)}"><div class="t">${p.time}</div><div class="body"><div class="meta">${esc(short(p.series))} ${esc(p.episode || '')}</div><div class="ttl">${esc(p.title)}</div>${st(p)}</div></div>`).join('') || '<div class="row meta">예정된 글이 없어요</div>';
+    const todo = D.plan.filter((p) => p.permalink && Date.now() - Date.parse(p.publishedAt || 0) < 3 * 864e5).filter((p) => { const c = checks(p.id); return !c.music || !c.story || (p.hasReel && !c.reel); });
+    return head('오늘') + `<main>
+      ${D.alerts.length ? `<div class="alert">${D.alerts.map(esc).join('<br>')}</div>` : ''}
+      ${next ? `<div class="hero tap" data-id="${esc(next.id)}"><div class="meta">다음 업로드 · ${sd(next.date)} ${next.time} · ${esc(short(next.series))}</div><div class="when"><span class="hand">${left(at(next))}</span></div>${next.thumb ? `<img data-m="${next.thumb}" alt="">` : `<div class="what">${esc(next.title)}</div>`}</div>` : '<section><div class="meta">예정된 업로드가 없어요</div></section>'}
+      <section><div class="k">오늘</div>${slots(today)}</section>
+      <section><div class="k">내일</div>${slots(tmr)}</section>
+      ${todo.length ? `<section><div class="k">폰에서 할 일 · 음악, 스토리, 릴스</div>${todo.map(postRow).join('')}</section>` : ''}
+      <section><div class="k">쌓인 글</div><div class="nums"><div><b>${D.plan.filter((p) => !p.permalink && !p.empty && at(p) > now).length}편</b><span class="meta">올라갈 글</span></div><div><b>${D.plan.filter((p) => p.empty).length}칸</b><span class="meta">이번 주 빈 칸</span></div></div></section>
+      <div class="links"><a href="#" onclick="refresh();return false">새로 고침</a><a href="#" onclick="enablePush();return false">알림 켜기</a><a href="#" onclick="localStorage.removeItem('k');location.reload();return false">잠그기</a></div><div id="pushbox"></div>
+    </main>`;
+  },
+  plan() {
+    const from = kday(Date.now()); // 지난 날은 '글 › 올라간 글'에서
+    const days = [...new Set(D.plan.map((p) => p.date))].filter((d) => d >= from).sort();
+    const row = (p) => p.empty
+      ? `<div class="row"><div class="t">${p.time}</div><div class="body"><div class="meta">${esc(short(p.series))}</div><div class="ttl dim" style="font-weight:400">아직 빈 칸</div>${st(p)}</div></div>`
+      : `<div class="row tap" data-id="${esc(p.id)}"><div class="t">${p.time}</div><div class="body"><div class="meta">${esc(short(p.series))} ${esc(p.episode || '')}</div><div class="ttl">${esc(p.title)}</div>${st(p)}</div></div>`;
+    return head('계획') + `<main>${days.map((d) => `<section><div class="k">${md2(d)}</div>${D.plan.filter((p) => p.date === d).sort((x, y) => x.time.localeCompare(y.time)).map(row).join('')}</section>`).join('')}</main>`;
+  },
+  posts() {
+    const today = kday(Date.now());
+    // 올라간 글은 올라간 날까지만 '올라갈 글' 창에 두고, 다음 날부터 '올라간 글' 창으로 (사용자 12-19)
+    const up = D.plan.filter((p) => !p.empty && (!p.permalink || p.date >= today)).sort((a, b) => at(a) - at(b));
+    const done = D.plan.filter((p) => p.permalink && p.date < today).sort((a, b) => at(b) - at(a));
+    const list = postsWin === 'done' ? done : up;
+    return head('글', '캡션과 음악, 릴스 영상') + `<main>
+      <div class="seg"><button class="${postsWin === 'up' ? 'on' : ''}" onclick="postsWin='up';render()">올라갈 글 <span>${up.length}</span></button><button class="${postsWin === 'done' ? 'on' : ''}" onclick="postsWin='done';render()">올라간 글 <span>${done.length}</span></button></div>
+      <section style="margin-top:8px">${list.map(postRow).join('') || '<div class="row meta">없어요</div>'}</section></main>`;
+  },
+  work() {
+    const lg = (l) => { const m = l.match(/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s+(.*)$/); return m ? [m[1].slice(5).replace('-', '.'), m[2]] : ['', l]; };
+    return head('제작') + `<main>
+      <section>${md(D.docs.now.replace(/^## .*\n/, ''))}</section>
+      <section><div class="k">할 일 대기열</div>${md(D.docs.queue)}</section>
+      <section><div class="k">자동 발행 · 제작 기록</div><div class="log">${D.log.map((l) => { const [t, x] = lg(l); return `<div class="${/⛔|실패/.test(x) ? 'b' : /✅/.test(x) ? 'g' : ''}"><span class="tm">${esc(t)}</span>${esc(x)}</div>`; }).join('')}</div></section>
+    </main>`;
+  },
+  stats() { return head('지표', '48시간 저장 · 공유 · 팔로우') + `<main><section>${md(D.docs.stats)}</section><section><div class="k">성과 분석 노트</div>${md(D.docs.analysis)}</section></main>`; },
+  post(id) {
+    const p = D.plan.find((x) => x.id === id); if (!p) return '';
+    const c = checks(id), q = `D.plan.find(x=>x.id==='${esc(id)}')`;
+    const mus = (arr) => arr && arr.length ? arr.map((m) => `<div class="song"><b>${esc(m.title)}</b> <span class="by">— ${esc(m.artist)}</span>${m.why ? `<div class="why">${esc(m.why)}</div>` : ''}</div>`).join('') : '<div class="meta" style="padding-top:14px">없어요</div>';
+    const text = (label, val, key) => `<section><div class="head-row"><div class="k">${label}</div><button class="text" onclick="copy(${q}.${key})">복사하기</button></div><div class="txt fold" id="t-${key}">${esc(val)}</div><a href="#" class="more" onclick="document.getElementById('t-${key}').classList.remove('fold');this.remove();return false">전체 보기</a></section>`;
+    return `<a href="#" class="back" onclick="view=null;render();return false">← 돌아가기</a>
+      <div class="top" style="margin-top:14px">${sd(p.date)} ${p.time} · ${esc(short(p.series))} ${esc(p.episode || '')}</div><div class="title" style="font-size:26px">${esc(p.title)}</div><div class="lede">${st(p)}</div>
+      ${p.cards.length ? `<div class="strip">${p.cards.map((m) => `<img data-m="${m}" alt="">`).join('')}</div>` : ''}
+      <main>
+      ${p.permalink ? `<div class="btns"><button class="solid" onclick="location.href='${esc(p.permalink)}'">인스타에서 보기</button></div>` : ''}
+      ${p.error ? `<div class="alert">자동 발행이 멈췄어요<br>${esc(p.error)}</div>` : ''}
+      ${!p.permalink && p.full && p.full.length ? `<section><div class="k">폰으로 직접 올리기</div><div class="meta" style="padding-top:14px">노트북이 꺼져서 자동 업로드를 놓쳤을 때만 쓰세요. 카드 ${p.full.length}장을 받아 순서대로 올리고, 캡션은 아래 '복사하기'로 <b>그대로</b> 붙여 넣어 주세요. 그러면 노트북을 나중에 켜도 같은 글을 찾아서 다시 올리지 않아요.</div><div class="btns"><button id="cv" class="solid" onclick="getCards('${esc(id)}')">카드 ${p.full.length}장 받기</button></div><div id="cbox"></div></section>` : ''}
+      ${text('캡션', p.caption, 'caption')}
+      <section><div class="k">배경음악 후보</div>${mus(p.music)}</section>
+      ${p.hasReel ? `<section><div class="k">릴스</div>${p.reel ? `<div class="meta" style="padding-top:14px">${esc(p.reel.name)} · ${(p.reel.size / 1048576).toFixed(1)}MB</div><div class="btns"><button id="rv" class="solid" onclick="getReel('${esc(id)}')">영상 받기</button></div><div id="rbox"></div>` : '<div class="meta" style="padding-top:14px">아직 영상이 없어요. 노트북에서 만들어지면 여기서 받을 수 있어요. (노트북 폴더에서 영상을 옮기거나 지우면 여기서도 사라져요)</div>'}</section>
+        ${p.reelCaption ? text('릴스 캡션', p.reelCaption, 'reelCaption') : ''}
+        <section><div class="k">릴스 음악 · 가사 없는 곡</div>${mus(p.reelMusic)}</section>` : ''}
+      <section><div class="k">폰에서 한 것 · 이 폰에만 저장</div>
+        ${[['music', '음악 넣음'], ['story', '스토리 → 하이라이트' + (p.highlight ? ` (${esc(p.highlight)})` : '')], ...(p.hasReel ? [['reel', '릴스 올림']] : [])].map(([k, l]) => `<label class="check"><input type="checkbox" ${c[k] ? 'checked' : ''} onchange="setCheck('${esc(id)}','${k}',this.checked)">${l}</label>`).join('')}
+      </section>
+    </main>`;
+  },
+};
+function setCheck(id, k, v) { const c = checks(id); c[k] = v; localStorage.setItem('c:' + id, JSON.stringify(c)); }
+async function getReel(id) {
+  const p = D.plan.find((x) => x.id === id), btn = document.getElementById('rv'), box = document.getElementById('rbox');
+  btn.disabled = true; btn.textContent = '받는 중…';
+  try {
+    const buf = await getBin(p.reel.file);
+    const file = new File([buf], p.reel.name, { type: 'video/mp4' });
+    const url = URL.createObjectURL(file);
+    box.innerHTML = `<video src="${url}" controls playsinline></video><div class="btns"></div>`;
+    const b = box.querySelector('.btns');
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { const s = document.createElement('button'); s.className = 'solid'; s.textContent = '공유 · 저장'; s.onclick = () => navigator.share({ files: [file] }).catch(() => {}); b.append(s); }
+    const a = document.createElement('a'); a.href = url; a.download = p.reel.name; a.innerHTML = '<button>파일로 받기</button>'; b.append(a);
+    btn.parentElement.remove();
+  } catch { btn.disabled = false; btn.textContent = '다시 받기'; toast('영상을 받지 못했어요'); }
+}
+async function getCards(id) {
+  const p = D.plan.find((x) => x.id === id), btn = document.getElementById('cv'), box = document.getElementById('cbox');
+  btn.disabled = true; btn.textContent = '받는 중…';
+  try {
+    const files = [];
+    for (const [i, f] of p.full.entries()) { btn.textContent = `받는 중… ${i + 1}/${p.full.length}`; files.push(new File([await getBin(f)], `chanchanhi-${p.date}-${p.time.replace(':', '')}-${String(i + 1).padStart(2, '0')}.jpg`, { type: 'image/jpeg' })); }
+    box.innerHTML = '<div class="btns"></div><div class="meta">사진 앱에 저장한 뒤 인스타에서 이 순서대로 고르세요.</div>';
+    const b = box.querySelector('.btns');
+    if (navigator.canShare && navigator.canShare({ files })) { const s = document.createElement('button'); s.className = 'solid'; s.textContent = `${files.length}장 한 번에 저장 · 공유`; s.onclick = () => navigator.share({ files }).catch(() => {}); b.append(s); }
+    const a = document.createElement('button'); a.textContent = '파일로 받기'; a.onclick = () => files.forEach((f, i) => setTimeout(() => { const l = document.createElement('a'); l.href = URL.createObjectURL(f); l.download = f.name; l.click(); }, i * 400)); b.append(a);
+    btn.parentElement.remove();
+  } catch { btn.disabled = false; btn.textContent = '다시 받기'; toast('카드를 받지 못했어요'); }
+}
+async function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = view ? V.post(view) : V[tab]();
+  document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.k === tab));
+  app.querySelectorAll('.tap[data-id]').forEach((el) => (el.onclick = () => { view = el.dataset.id; render(); scrollTo(0, 0); }));
+  for (const img of app.querySelectorAll('img[data-m]')) media(img.dataset.m, 'image/jpeg').then((u) => (img.src = u)).catch(() => {});
+}
+start();
+</script>
+</body>
+</html>
